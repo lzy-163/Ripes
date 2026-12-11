@@ -1,4 +1,3 @@
-
 name: Check code format
 
 on: [push, pull_request]
@@ -23,13 +22,13 @@ jobs:
         git diff > clang-format.patch
         if [ -s clang-format.patch ]; then
           echo "Clang-format found formatting problems in the following files. See diff in the clang-format.patch artifact."
-          git diff --name-only 
+          git diff --name-only
           exit 1
         fi
         echo "Clang-format found no formatting problems"
         exit 0
     - name: Upload clang-format patch
-      uses: actions/upload-artifact@v2
+      uses: actions/upload-artifact@v4
       if: ${{ failure() }}
       # Unfortunately, artifact uploads are always zips :(
       with:
